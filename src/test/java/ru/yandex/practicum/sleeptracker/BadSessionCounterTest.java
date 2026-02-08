@@ -12,7 +12,7 @@ public class BadSessionCounterTest {
     private static final String DESCRIPTION = "Количество сессий с плохим качеством сна: ";
 
     @Test
-    void ShouldBeZeroWhenEmptyList() {
+    void shouldBeZeroWhenEmptyList() {
         BadSessionCounter function = new BadSessionCounter();
         List<SleepingSession> sessions = new ArrayList<>();
 
@@ -23,7 +23,7 @@ public class BadSessionCounterTest {
     }
 
     @Test
-    void ShouldBeTwoBadSessions() {
+    void shouldBeTwoBadSessions() {
         BadSessionCounter function = new BadSessionCounter();
         SleepingSession session1 = new SleepingSession("01.10.25 23:15", "02.10.25 07:30",
                 "GOOD");

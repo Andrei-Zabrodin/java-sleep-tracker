@@ -12,7 +12,7 @@ public class SleeplessNightCounterTest {
     private static final String DESCRIPTION = "Количество бессонных ночей: ";
 
     @Test
-    void ShouldBeZeroWhenEmptyList() {
+    void shouldBeZeroWhenEmptyList() {
         SleeplessNightCounter function = new SleeplessNightCounter();
         List<SleepingSession> sessions = new ArrayList<>();
 
@@ -23,7 +23,7 @@ public class SleeplessNightCounterTest {
     }
 
     @Test
-    void ShouldCountCorrectlyWhenStartingBeforeNoon() {
+    void shouldCountCorrectlyWhenStartingBeforeNoon() {
         //учитываем предыдущую ночь, когда начало логирования до полудня
         SleeplessNightCounter function = new SleeplessNightCounter();
         SleepingSession session1 = new SleepingSession("02.10.25 06:10", "02.10.25 07:30",
@@ -45,7 +45,7 @@ public class SleeplessNightCounterTest {
     }
 
     @Test
-    void ShouldCountCorrectlyWhenStartingAfterNoon() {
+    void shouldCountCorrectlyWhenStartingAfterNoon() {
         //не учитываем предыдущую ночь, когда начало логирования после полудня
         SleeplessNightCounter function = new SleeplessNightCounter();
         SleepingSession session1 = new SleepingSession("02.10.25 13:10", "02.10.25 14:30",
@@ -67,7 +67,7 @@ public class SleeplessNightCounterTest {
     }
 
     @Test
-    void ShouldCountCorrectlyGivenEmptyDays() {
+    void shouldCountCorrectlyGivenEmptyDays() {
         //дни/ночи, в которые не было логирования должны считаться бессонными,
         SleeplessNightCounter function = new SleeplessNightCounter();
         SleepingSession session1 = new SleepingSession("01.10.25 22:00", "02.10.25 07:30",
@@ -89,7 +89,7 @@ public class SleeplessNightCounterTest {
     }
 
     @Test
-    void ShouldNotCountDuplicates() {
+    void shouldNotCountDuplicates() {
         // Если в одну ночь было несколько сессий, это не влияет на подсчёт бессонных ночей
         SleeplessNightCounter function = new SleeplessNightCounter();
         SleepingSession session1 = new SleepingSession("02.10.25 06:10", "02.10.25 07:30",

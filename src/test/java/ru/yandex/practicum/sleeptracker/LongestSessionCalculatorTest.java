@@ -12,7 +12,7 @@ public class LongestSessionCalculatorTest {
     private static final String DESCRIPTION = "Самая длинная сессия сна (в минутах): ";
 
     @Test
-    void ShouldBeZeroWhenEmptyList() {
+    void shouldBeZeroWhenEmptyList() {
         LongestSessionCalculator function = new LongestSessionCalculator();
         List<SleepingSession> sessions = new ArrayList<>();
 
@@ -23,7 +23,7 @@ public class LongestSessionCalculatorTest {
     }
 
     @Test
-    void ShouldBe660Minutes() {
+    void shouldBe660Minutes() {
         LongestSessionCalculator function = new LongestSessionCalculator();
         SleepingSession session1 = new SleepingSession("01.10.25 23:15", "02.10.25 07:30",
                 "GOOD");

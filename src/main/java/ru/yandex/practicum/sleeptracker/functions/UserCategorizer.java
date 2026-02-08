@@ -41,7 +41,7 @@ public class UserCategorizer implements Function<List<SleepingSession>, SleepAna
 
                         return UserCategory.LARK;
                     } else {
-                        return UserCategory.PIDGEON;
+                        return UserCategory.PIGEON;
                     }
                 })
                 .collect(Collectors.groupingBy(category -> category, Collectors.counting()));
@@ -59,7 +59,7 @@ public class UserCategorizer implements Function<List<SleepingSession>, SleepAna
                 (secondToMaxEntry.isEmpty() || secondToMaxEntry.get().getValue() != maxEntry.get().getValue())) {
             result = maxEntry.get().getKey();
         } else {
-            result = UserCategory.PIDGEON;
+            result = UserCategory.PIGEON;
         }
 
         return new SleepAnalysisResult(DESCRIPTION, result);

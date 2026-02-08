@@ -12,7 +12,7 @@ public class AverageSessionCalculatorTest {
     private static final String DESCRIPTION = "Средняя продолжительность сессии сна (в минутах): ";
 
     @Test
-    void ShouldBeZeroWhenEmptyList() {
+    void shouldBeZeroWhenEmptyList() {
         AverageSessionCalculator function = new AverageSessionCalculator();
         List<SleepingSession> sessions = new ArrayList<>();
 
@@ -23,7 +23,7 @@ public class AverageSessionCalculatorTest {
     }
 
     @Test
-    void ShouldBe572Minutes() {
+    void shouldBe572Minutes() {
         AverageSessionCalculator function = new AverageSessionCalculator();
         SleepingSession session1 = new SleepingSession("01.10.25 23:15", "02.10.25 07:30",
                 "GOOD");

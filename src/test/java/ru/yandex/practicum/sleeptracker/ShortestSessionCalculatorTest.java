@@ -12,7 +12,7 @@ public class ShortestSessionCalculatorTest {
     private static final String DESCRIPTION = "Самая короткая сессия сна (в минутах): ";
 
     @Test
-    void ShouldBeZeroWhenEmptyList() {
+    void shouldBeZeroWhenEmptyList() {
         ShortestSessionCalculator function = new ShortestSessionCalculator();
         List<SleepingSession> sessions = new ArrayList<>();
 
@@ -23,7 +23,7 @@ public class ShortestSessionCalculatorTest {
     }
 
     @Test
-    void ShouldBe495Minutes() {
+    void shouldBe495Minutes() {
         ShortestSessionCalculator function = new ShortestSessionCalculator();
         SleepingSession session1 = new SleepingSession("01.10.25 23:15", "02.10.25 07:30",
                 "GOOD");

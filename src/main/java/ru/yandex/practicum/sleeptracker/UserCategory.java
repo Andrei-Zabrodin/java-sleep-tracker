@@ -3,7 +3,7 @@ package ru.yandex.practicum.sleeptracker;
 public enum UserCategory {
     LARK("Жаворонок"),
     OWL("Сова"),
-    PIDGEON("Голубь");
+    PIGEON("Голубь");
 
     private String name;
 

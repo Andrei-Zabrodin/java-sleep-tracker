@@ -1,7 +1,6 @@
 package ru.yandex.practicum.sleeptracker;
 
 import org.junit.jupiter.api.Test;
-import ru.yandex.practicum.sleeptracker.functions.SessionCounter;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -10,7 +9,7 @@ import java.util.Optional;
 public class SleepTrackerAppTest {
 
     @Test
-    void ShouldReturnEmpty() {
+    void shouldReturnEmpty() {
         String emptyString = "";
         String gibberishString = "fsafassafsa";
         String stringWithTypos = "01.10,25 23:15;02.10.25 07ю30;GOOD";
@@ -27,7 +26,7 @@ public class SleepTrackerAppTest {
     }
 
     @Test
-    void ShouldReturnCorrectSession() {
+    void shouldReturnCorrectSession() {
         String correctString = "01.10.25 23:15;02.10.25 07:30;GOOD";
         Optional<SleepingSession> actualSession = SleepTrackerApp.createSession(correctString);
 

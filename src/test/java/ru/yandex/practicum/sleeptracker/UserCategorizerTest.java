@@ -12,18 +12,18 @@ public class UserCategorizerTest {
     private static final String DESCRIPTION = "Ваш хронотип: ";
 
     @Test
-    void ShouldBePidgeonWhenEmptyList() {
+    void shouldBePidgeonWhenEmptyList() {
         UserCategorizer function = new UserCategorizer();
         List<SleepingSession> sessions = new ArrayList<>();
 
-        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, UserCategory.PIDGEON);
+        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, UserCategory.PIGEON);
         SleepAnalysisResult actualResult = function.apply(sessions);
 
         assertEquals(expectedResult, actualResult);
     }
 
     @Test
-    void ShouldBeLark() {
+    void shouldBeLark() {
         UserCategorizer function = new UserCategorizer();
         SleepingSession session1 = new SleepingSession("01.10.25 21:15", "02.10.25 06:30",
                 "GOOD");
@@ -44,7 +44,7 @@ public class UserCategorizerTest {
     }
 
     @Test
-    void ShouldBePidgeonWhenEqualAmountOfEachSessionType() {
+    void shouldBePidgeonWhenEqualAmountOfEachSessionType() {
         UserCategorizer function = new UserCategorizer();
         //две совиные сессии
         SleepingSession session1 = new SleepingSession("01.10.25 23:15", "02.10.25 09:30",
@@ -63,7 +63,7 @@ public class UserCategorizerTest {
         sessions.add(session3);
         sessions.add(session4);
 
-        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, UserCategory.PIDGEON);
+        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, UserCategory.PIGEON);
         SleepAnalysisResult actualResult = function.apply(sessions);
 
         assertEquals(expectedResult, actualResult);

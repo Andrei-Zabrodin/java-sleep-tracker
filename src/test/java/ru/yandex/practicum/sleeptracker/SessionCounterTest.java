@@ -4,9 +4,6 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import ru.yandex.practicum.sleeptracker.functions.SessionCounter;
-
-import java.time.LocalDateTime;
-import java.time.Period;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,7 +12,7 @@ public class SessionCounterTest {
     private static final String DESCRIPTION = "Количество сессий сна: ";
 
     @Test
-    void ShouldBeZeroWhenEmptyList() {
+    void shouldBeZeroWhenEmptyList() {
         SessionCounter function = new SessionCounter();
         List<SleepingSession> sessions = new ArrayList<>();
 
@@ -26,7 +23,7 @@ public class SessionCounterTest {
     }
 
     @Test
-    void ShouldBeThreeSessions() {
+    void shouldBeThreeSessions() {
         SessionCounter function = new SessionCounter();
         SleepingSession session1 = new SleepingSession("01.10.25 23:15", "02.10.25 07:30",
                 "GOOD");
