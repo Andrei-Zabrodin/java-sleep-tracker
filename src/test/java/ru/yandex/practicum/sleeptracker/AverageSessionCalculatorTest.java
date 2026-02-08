@@ -16,7 +16,7 @@ public class AverageSessionCalculatorTest {
         AverageSessionCalculator function = new AverageSessionCalculator();
         List<SleepingSession> sessions = new ArrayList<>();
 
-        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, "0,0");
+        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, String.format("%.1f", 0.0));
         SleepAnalysisResult actualResult = function.apply(sessions);
 
         assertEquals(expectedResult, actualResult);
@@ -37,7 +37,7 @@ public class AverageSessionCalculatorTest {
         sessions.add(session2);
         sessions.add(session3);
 
-        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, "572,0");
+        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, String.format("%.1f", 572.0));
         SleepAnalysisResult actualResult = function.apply(sessions);
 
         assertEquals(expectedResult, actualResult);
