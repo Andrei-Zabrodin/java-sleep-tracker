@@ -115,4 +115,52 @@ public class SleeplessNightCounterTest {
 
         assertEquals(expectedResult, actualResult);
     }
+
+    @Test
+    void shouldCountCorrectlyWhenFirstSessionStartsRightAfterMidnight() {
+        //
+        SleeplessNightCounter function = new SleeplessNightCounter();
+        SleepingSession session1 = new SleepingSession("02.10.25 00:00", "02.10.25 07:30",
+                "GOOD");
+        SleepingSession session2 = new SleepingSession("03.10.25 06:10", "03.10.25 12:30",
+                "GOOD");
+        SleepingSession session3 = new SleepingSession("03.10.25 23:10", "04.10.25 01:40",
+                "GOOD");
+
+        List<SleepingSession> sessions = new ArrayList<>();
+        sessions.add(session1);
+        sessions.add(session2);
+        sessions.add(session3);
+
+        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, 1);
+        SleepAnalysisResult actualResult = function.apply(sessions);
+
+        assertEquals(expectedResult, actualResult);
+    }
+
+    @Test
+    void shouldCountCorrectlyWhenSessionsStartAndEndInDifferentMonths() {
+        // Проверяем, что подсчёт бессонных ночей корректный даже если сессии начинают записываться в одном месяце,
+        // а заканчивают в другом
+        SleeplessNightCounter function = new SleeplessNightCounter();
+        SleepingSession session1 = new SleepingSession("30.10.25 23:10", "31.10.25 07:30",
+                "GOOD");
+        SleepingSession session2 = new SleepingSession("31.10.25 21:10", "31.10.25 23:45",
+                "GOOD");
+        SleepingSession session3 = new SleepingSession("01.11.25 10:40", "01.11.25 14:50",
+                "GOOD");
+        SleepingSession session4 = new SleepingSession("01.11.25 22:40", "02.11.25 01:40",
+                "GOOD");
+
+        List<SleepingSession> sessions = new ArrayList<>();
+        sessions.add(session1);
+        sessions.add(session2);
+        sessions.add(session3);
+        sessions.add(session4);
+
+        SleepAnalysisResult expectedResult = new SleepAnalysisResult(DESCRIPTION, 1);
+        SleepAnalysisResult actualResult = function.apply(sessions);
+
+        assertEquals(expectedResult, actualResult);
+    }
 }

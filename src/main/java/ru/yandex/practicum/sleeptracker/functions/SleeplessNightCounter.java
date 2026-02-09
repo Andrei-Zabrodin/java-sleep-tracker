@@ -10,8 +10,8 @@ import java.util.function.Function;
 public class SleeplessNightCounter implements Function<List<SleepingSession>, SleepAnalysisResult> {
 
     private static final String DESCRIPTION = "Количество бессонных ночей: ";
-    private static final LocalTime NIGHT_END = LocalTime.of(6, 0);
     private static final LocalTime NOON = LocalTime.of(12, 0);
+    private static final SleepfulNightFilterer SLEEPFUL_NIGHT_FILTERER = new SleepfulNightFilterer();
 
     @Override
     public SleepAnalysisResult apply(List<SleepingSession> list) {
@@ -31,10 +31,7 @@ public class SleeplessNightCounter implements Function<List<SleepingSession>, Sl
         int sleepfulNightCount = list.stream()
                 //отсеиваем сон, который начался и закончился в один и тот же день, и при этом начался не в ночное время
                 //таким образом, отфильтровываем бессонные ночи дневной сон
-                .filter(session ->
-                        session.getStart().toLocalDate().isBefore(session.getEnd().toLocalDate()) ||
-                                session.getStart().toLocalTime().isBefore(NIGHT_END)
-                )
+                .filter(SLEEPFUL_NIGHT_FILTERER)
                 .map(session -> session.getEnd().toLocalDate())
                 .distinct() //убираем сессии-повторы, если было две и более сессии в одну небессонную ночь
                 .toList()

@@ -14,22 +14,18 @@ import java.util.stream.Collectors;
 public class UserCategorizer implements Function<List<SleepingSession>, SleepAnalysisResult> {
 
     private static final String DESCRIPTION = "Ваш хронотип: ";
-    private static final LocalTime NIGHT_END = LocalTime.of(6, 0);
     private static final LocalTime OWL_EARLIEST_FALLING_ASLEEP = LocalTime.of(23, 0);
     private static final LocalTime OWL_EARLIEST_WAKING = LocalTime.of(9, 0);
     private static final LocalTime LARK_LATEST_FALLING_ASLEEP = LocalTime.of(22, 0);
     private static final LocalTime LARK_LATEST_WAKING = LocalTime.of(7, 0);
-
+    private static final SleepfulNightFilterer SLEEPFUL_NIGHT_FILTERER = new SleepfulNightFilterer();
 
     @Override
     public SleepAnalysisResult apply(List<SleepingSession> list) {
         Map<UserCategory, Long> categoryMap = list.stream()
                 //отсеиваем сон, который начался и закончился в один и тот же день, и при этом начался не в ночное время
-                //таким образом, отфильтровываем бессонные ночи дневной сон
-                .filter(session ->
-                session.getStart().toLocalDate().isBefore(session.getEnd().toLocalDate()) ||
-                        session.getStart().toLocalTime().isBefore(NIGHT_END)
-                )
+                //таким образом, отфильтровываем бессонные ночи и дневной сон
+                .filter(SLEEPFUL_NIGHT_FILTERER)
                 .map(session -> {
                     if ((session.getStart().toLocalTime().isAfter(OWL_EARLIEST_FALLING_ASLEEP)  ||
                             session.getStart().toLocalTime().isBefore(OWL_EARLIEST_WAKING)) &&

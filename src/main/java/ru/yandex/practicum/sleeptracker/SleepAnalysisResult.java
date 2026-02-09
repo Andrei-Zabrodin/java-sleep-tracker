@@ -23,4 +23,11 @@ public class SleepAnalysisResult {
         SleepAnalysisResult that = (SleepAnalysisResult) o;
         return Objects.equals(description, that.description) && Objects.equals(result, that.result);
     }
+
+    @Override
+    public int hashCode() {
+        int result1 = Objects.hashCode(description);
+        result1 = 31 * result1 + Objects.hashCode(result);
+        return result1;
+    }
 }
